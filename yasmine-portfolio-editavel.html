@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ✏️ TÍTULO DA ABA DO NAVEGADOR -->
+<title>Yasmine — Account Executive</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ─── TOKENS ─── */
+:root {
+  --white:    #FFFFFF;
+  --off-white:#FAF8F5;
+  --cream:    #F0EDE6;
+  --red:      #7A0000;
+  --red-deep: var(--red-deep);
+  --black:    #000000;
+  --ink:      #1A1410;
+  --gray-br:  #574944;
+  --gray-ps:  #D2C8BE;
+
+  --f-display: 'Playfair Display', serif;
+  --f-body:    'Libre Baskerville', serif;
+  --f-mono:    'DM Mono', monospace;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--off-white);
+  color: var(--ink);
+  font-family: var(--f-body);
+  overflow-x: hidden;
+}
+
+/* noise grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ─── LANG TOGGLE ─── */
+.lang-toggle {
+  position: fixed;
+  top: 28px; right: 40px;
+  z-index: 500;
+  display: flex;
+  border: 1.5px solid var(--red);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--off-white);
+}
+.lang-btn {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  padding: 7px 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgba(26,20,16,0.4);
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.lang-btn.active { background: var(--red); color: var(--cream); }
+.lang-btn:hover:not(.active) { color: var(--red); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  z-index: 300;
+  padding: 28px 56px;
+  display: flex;
+  align-items: center;
+  transition: background 0.4s, padding 0.3s;
+}
+nav.scrolled {
+  background: var(--off-white);
+  padding: 18px 56px;
+  box-shadow: 0 1px 0 rgba(26,20,16,0.08);
+}
+.nav-logo {
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  color: var(--ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+nav.scrolled .nav-logo { color: var(--red); }
+.nav-links {
+  margin-left: auto;
+  margin-right: 120px;
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(26,20,16,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+nav.scrolled .nav-links a { color: rgba(26,20,16,0.45); }
+.nav-links a:hover { color: var(--red); }
+nav.scrolled .nav-links a:hover { color: var(--red); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background: var(--off-white);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  position: relative;
+  overflow: hidden;
+}
+
+/* decorative big letter behind */
+.hero::before {
+  content: 'Y';
+  position: absolute;
+  top: -0.15em;
+  right: 0.05em;
+  font-family: var(--f-display);
+  font-size: 55vw;
+  font-weight: 900;
+  color: rgba(122,0,0,0.05);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 100px 56px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-overline {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-overline::before {
+  content: '';
+  display: block;
+  width: 36px; height: 1px;
+  background: var(--red);
+}
+
+.hero-name {
+  font-family: var(--f-display);
+  font-size: clamp(68px, 8.5vw, 124px);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.hero-name-italic {
+  font-family: var(--f-display);
+  font-size: clamp(60px, 7.5vw, 108px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--red);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  display: block;
+  margin-bottom: 44px;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+.hero-tag {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 1px;
+}
+.hero-tag.bx { background: var(--red); color: var(--cream); }
+.hero-tag.ol { background: var(--gray-br); color: var(--cream); }
+.hero-tag.out { border: 1px solid rgba(26,20,16,0.2); color: rgba(26,20,16,0.5); }
+
+.hero-desc {
+  font-size: 14px;
+  line-height: 1.85;
+  color: rgba(26,20,16,0.55);
+  max-width: 400px;
+  margin-bottom: 52px;
+  font-style: italic;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  width: fit-content;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(26,20,16,0.2);
+  transition: all 0.3s;
+}
+.hero-cta:hover { color: var(--red); border-color: var(--red); gap: 28px; }
+.cta-line {
+  width: 36px; height: 1px;
+  background: currentColor;
+  transition: width 0.3s;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 120px 56px 80px;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-photo {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 3/4;
+  background: var(--cream);
+  border-radius: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(122,0,0,0.15);
+}
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg, transparent, transparent 10px,
+    rgba(122,0,0,0.025) 10px, rgba(122,0,0,0.025) 11px
+  );
+}
+.hero-photo span {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: rgba(26,20,16,0.3);
+  text-transform: uppercase;
+  text-align: center;
+  padding: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  max-width: 280px;
+}
+.hstat {
+  background: var(--cream);
+  border: 1px solid var(--cream);
+  padding: 18px 20px;
+}
+.hstat-n {
+  font-family: var(--f-display);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+}
+.hstat-l {
+  font-family: var(--f-mono);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(26,20,16,0.4);
+  margin-top: 5px;
+}
+.hstat:first-child { background: var(--red); border-color: var(--red); }
+.hstat:first-child .hstat-n { color: var(--cream); }
+.hstat:first-child .hstat-l { color: rgba(240,237,230,0.65); }
+
+/* ─── MARQUEE ─── */
+.marquee-wrap {
+  background: var(--ink);
+  padding: 14px 0;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  animation: marquee 28s linear infinite;
+  white-space: nowrap;
+}
+.marquee-item {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: rgba(240,237,230,0.6);
+  padding: 0 28px;
+  flex-shrink: 0;
+}
+.msep { color: rgba(240,237,230,0.35); margin: 0 4px; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── SHARED ─── */
+section { padding: 110px 56px; }
+
+.overline {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.overline::before { content:''; display:block; width:24px; height:1px; background:var(--red); }
+
+.sec-title {
+  font-family: var(--f-display);
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 56px;
+  letter-spacing: -0.02em;
+}
+.sec-title em { font-style: italic; font-weight: 400; color: var(--red); }
+
+/* ─── ABOUT ─── */
+.about {
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 5fr 3fr;
+  gap: 80px;
+  align-items: start;
+}
+.about-text p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(26,20,16,0.65);
+  margin-bottom: 20px;
+}
+.about-pull {
+  margin-top: 36px;
+  padding: 30px 36px;
+  border-left: 4px solid var(--red);
+  background: var(--off-white);
+}
+.about-pull p {
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.about-sidebar { margin-top: 60px; display: flex; flex-direction: column; gap: 2px; }
+.astat {
+  background: var(--off-white);
+  padding: 22px 26px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  border-left: 3px solid transparent;
+  transition: all 0.25s;
+}
+.astat:hover { background: var(--cream); border-color: var(--red); }
+.astat:hover .astat-n { color: var(--red); }
+.astat:hover .astat-l, .astat:hover .astat-s { color: var(--ink); }
+.astat-n {
+  font-family: var(--f-display);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+  min-width: 64px;
+  transition: color 0.25s;
+}
+.astat-l { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 3px; transition: color 0.25s; }
+.astat-s { font-family: var(--f-mono); font-size: 9px; color: var(--gray-ps); letter-spacing: 0.08em; transition: color 0.25s; }
+
+/* ─── EXPERIENCE ─── */
+.experience { background: var(--ink); }
+.experience .sec-title { color: var(--cream); }
+.experience .overline { color: rgba(240,237,230,0.45); }
+.experience .overline::before { background: var(--red); }
+
+.exp-list { display: flex; flex-direction: column; gap: 2px; }
+.exp-row {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 40px;
+  align-items: start;
+  padding: 38px 44px;
+  background: rgba(240,237,230,0.03);
+  border: 1px solid rgba(240,237,230,0.06);
+  position: relative;
+  transition: background 0.3s;
+}
+.exp-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 3px; height: 0;
+  background: var(--red);
+  transition: height 0.35s;
+}
+.exp-row:hover { background: rgba(240,237,230,0.06); }
+.exp-row:hover::before { height: 100%; }
+.exp-row.current { background: rgba(122,0,0,0.1); border-color: rgba(122,0,0,0.22); }
+.exp-row.current::before { height: 100%; }
+
+.exp-meta-role {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(240,237,230,0.3);
+  margin-bottom: 8px;
+}
+.exp-meta-sector {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: rgba(240,237,230,0.18);
+}
+
+.exp-company {
+  font-family: var(--f-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 12px;
+  line-height: 1.05;
+}
+.exp-desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(240,237,230,0.42);
+  max-width: 500px;
+  margin-bottom: 18px;
+  font-style: italic;
+}
+.exp-brands { display: flex; flex-wrap: wrap; gap: 6px; }
+.btag {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(240,237,230,0.12);
+  color: rgba(240,237,230,0.45);
+  border-radius: 1px;
+  transition: all 0.2s;
+}
+.exp-row:hover .btag { border-color: rgba(122,0,0,0.5); color: rgba(240,237,230,0.65); }
+.exp-row.current .btag { border-color: rgba(122,0,0,0.4); color: rgba(240,237,230,0.65); }
+
+.exp-badge-col { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.badge-current {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 1px;
+}
+.badge-sector {
+  font-family: var(--f-mono);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  color: rgba(240,237,230,0.18);
+  text-transform: uppercase;
+}
+
+/* ─── CASES ─── */
+.cases { background: var(--off-white); }
+.cases-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+.cases-intro .sec-title { margin-bottom: 0; }
+.cases-note {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(26,20,16,0.35);
+  max-width: 200px;
+  text-align: right;
+  line-height: 1.6;
+}
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.case-card {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  cursor: pointer;
+}
+.case-card:nth-child(1) { background: var(--red); }
+.case-card:nth-child(2) { background: var(--ink); }
+.case-card:nth-child(3) { background: var(--gray-br); }
+.case-card:nth-child(4) { background: #3D2020; }
+.case-card:nth-child(5) { background: #1E2210; }
+.case-card:nth-child(6) { background: var(--gray-ps); }
+
+.case-top {
+  position: absolute;
+  top: 24px; left: 24px;
+}
+.case-brand-name {
+  font-family: var(--f-display);
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(240,237,230,0.45);
+  letter-spacing: 0.03em;
+}
+
+.case-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.case-circle {
+  width: 55%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(240,237,230,0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s;
+}
+.case-card:hover .case-circle { transform: scale(1.08); }
+.case-circle-text {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: rgba(240,237,230,0.18);
+  text-transform: uppercase;
+  text-align: center;
+  padding: 10px;
+}
+
+.case-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,20,16,0.97) 0%, rgba(26,20,16,0) 55%);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.35s;
+}
+.case-card:hover .case-overlay { opacity: 1; transform: none; }
+
+.case-tag {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.case-title {
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.case-desc {
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.65;
+  color: rgba(240,237,230,0.6);
+}
+
+/* ─── SKILLS ─── */
+.skills { background: var(--cream); }
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.skill-block { margin-bottom: 44px; }
+.skill-group-label {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-ps);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cream);
+}
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.skill-label { font-size: 13px; color: var(--ink); min-width: 170px; }
+.skill-bar { flex: 1; height: 2px; background: var(--cream); border-radius: 1px; }
+.skill-fill {
+  height: 100%;
+  background: var(--gray-br);
+  border-radius: 1px;
+  transform-origin: left;
+  animation: fillBar 1.4s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+.skill-fill.bx { background: var(--red); }
+@keyframes fillBar { from { transform: scaleX(0); } }
+
+.stags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+.stag {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 1px;
+  transition: transform 0.2s;
+}
+.stag:hover { transform: translateY(-2px); }
+.stag.ink { background: var(--ink); color: var(--off-white); }
+.stag.bx  { background: var(--red); color: var(--cream); }
+.stag.ol  { background: var(--gray-br); color: var(--off-white); }
+.stag.cr  { background: var(--cream); color: var(--ink); border: 1px solid rgba(26,20,16,0.12); }
+
+.sector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.sector-tile {
+  background: var(--cream);
+  padding: 20px 22px;
+  border-left: 3px solid transparent;
+  transition: all 0.22s;
+}
+.sector-tile:hover { border-color: var(--red); background: var(--off-white); }
+.sector-tile:hover .st-name { color: var(--red); }
+.sector-tile:hover .st-brands { color: var(--gray-br); }
+.sector-tile:last-child { grid-column: span 2; }
+.st-icon { font-size: 16px; margin-bottom: 6px; }
+.st-name { font-size: 13px; font-weight: 700; color: var(--ink); transition: color 0.22s; }
+.st-brands { font-family: var(--f-mono); font-size: 8px; color: var(--gray-ps); margin-top: 3px; letter-spacing: 0.08em; transition: color 0.22s; }
+
+/* ─── CONTACT ─── */
+.contact {
+  background: var(--red);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  padding: 120px 56px;
+}
+.contact .sec-title { color: var(--cream); margin-bottom: 24px; }
+.contact .overline { color: rgba(240,237,230,0.5); }
+.contact .overline::before { background: var(--cream); }
+.contact-sub {
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.85;
+  color: rgba(240,237,230,0.75);
+  max-width: 400px;
+  margin-bottom: 44px;
+}
+.contact-btns { display: flex; flex-direction: column; gap: 10px; }
+.cbtn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  padding: 17px 24px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 1px;
+  transition: all 0.25s;
+}
+.cbtn.primary { background: var(--cream); color: var(--red); }
+.cbtn.primary:hover { background: var(--cream); }
+.cbtn.secondary { background: rgba(240,237,230,0.08); color: rgba(240,237,230,0.65); border: 1px solid rgba(240,237,230,0.2); }
+.cbtn.secondary:hover { background: var(--cream); color: var(--red); }
+.cbtn-icon { font-size: 15px; }
+
+.contact-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 28px;
+}
+.contact-photo {
+  width: 220px;
+  aspect-ratio: 3/4;
+  background: rgba(240,237,230,0.15);
+  border: 1px solid rgba(240,237,230,0.25);
+  border-radius: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg, transparent, transparent 8px,
+    rgba(240,237,230,0.05) 8px, rgba(240,237,230,0.05) 9px
+  );
+}
+.contact-photo span {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: rgba(240,237,230,0.35);
+  text-transform: uppercase;
+  text-align: center;
+  padding: 12px;
+  position: relative;
+  z-index: 1;
+}
+.contact-quote {
+  max-width: 220px;
+  text-align: right;
+}
+.contact-quote p {
+  font-family: var(--f-display);
+  font-size: 16px;
+  font-style: italic;
+  color: rgba(240,237,230,0.3);
+  line-height: 1.65;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(240,237,230,0.06);
+  padding: 24px 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer span {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(240,237,230,0.2);
+}
+
+/* ─── SCROLL ANIM ─── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-up.visible { opacity: 1; transform: none; }
+
+/* ─── LANG ─── */
+[data-lang="en"] { display: none; }
+
+@media (max-width: 900px) {
+  .hero, .about, .skills-layout, .contact { grid-template-columns: 1fr; }
+  .hero-right, .contact-right { display: none; }
+  .exp-row { grid-template-columns: 1fr; gap: 16px; }
+  .cases-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  section { padding: 70px 24px; }
+  .cases-intro { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .cases-note { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- LANG -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('pt')">PT</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">YAS.</a>
+  <ul class="nav-links">
+    <li><a href="#about" data-lang="pt">Sobre</a><a href="#about" data-lang="en" style="display:none">About</a></li>
+    <li><a href="#experience" data-lang="pt">Trajetória</a><a href="#experience" data-lang="en" style="display:none">Experience</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" data-lang="pt">Contato</a><a href="#contact" data-lang="en" style="display:none">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <!-- ✏️ SUBTÍTULO DO HERO (cargo e cidade) -->
+    <p class="hero-overline">
+      <span data-lang="pt">Executiva de Contas · São Paulo, BR</span>
+      <span data-lang="en">Account Executive · São Paulo, BR</span>
+    </p>
+    <!-- ✏️ SEU NOME em destaque -->
+    <h1 class="hero-name">YAS<span class="hero-name-italic">mine.</span></h1>
+    <!-- ✏️ TAGS do hero (etiquetas coloridas) — edite os textos dentro de cada span -->
+    <div class="hero-tags">
+      <span class="hero-tag bx" data-lang="pt">Atendimento</span>
+      <span class="hero-tag bx" data-lang="en">Account Mgmt</span>
+      <span class="hero-tag ol" data-lang="pt">3+ anos</span>
+      <span class="hero-tag ol" data-lang="en">3+ years</span>
+      <span class="hero-tag out" data-lang="pt">Fotógrafa</span>
+      <span class="hero-tag out" data-lang="en">Photographer</span>
+    </div>
+    <!-- ✏️ DESCRIÇÃO CURTA do hero (texto em itálico abaixo das tags) -->
+    <p class="hero-desc" data-lang="pt">Executiva de contas com experiência em agências de publicidade, atendendo marcas de grande porte nos setores automotivo, bebidas, foodservice, varejo e fintech.</p>
+    <p class="hero-desc" data-lang="en">Account executive with advertising agency experience serving major brands across automotive, spirits, foodservice, retail and fintech.</p>
+    <a href="#experience" class="hero-cta">
+      <span data-lang="pt">Ver trajetória</span><span data-lang="en">View experience</span>
+      <span class="cta-line"></span>
+    </a>
+  </div>
+  <div class="hero-right">
+    <!-- 🖼️ FOTO DO HERO
+         Substitua o conteúdo abaixo por:
+         <img src="nome-da-sua-foto.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;">
+    -->
+    <div class="hero-photo">
+      <span data-lang="pt">sua foto aqui</span><span data-lang="en">your photo here</span>
+    </div>
+    <!-- ✏️ NÚMEROS DO HERO (os 4 quadradinhos com estatísticas) -->
+    <div class="hero-stat-row">
+      <div class="hstat">
+        <div class="hstat-n">10+</div>
+        <div class="hstat-l" data-lang="pt">marcas atendidas</div>
+        <div class="hstat-l" data-lang="en">brands served</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">3+</div>
+        <div class="hstat-l" data-lang="pt">anos de mercado</div>
+        <div class="hstat-l" data-lang="en">years of experience</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">360°</div>
+        <div class="hstat-l" data-lang="pt">campanhas</div>
+        <div class="hstat-l" data-lang="en">campaigns</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">5</div>
+        <div class="hstat-l" data-lang="pt">setores</div>
+        <div class="hstat-l" data-lang="en">industries</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<!-- ✏️ FAIXA DE MARCAS (marquee animado) — adicione ou remova marcas duplicando/apagando os <span class="marquee-item"> -->
+<!-- ⚠️ Mantenha sempre a lista duplicada (as mesmas marcas repetidas duas vezes) para a animação funcionar -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Stellantis<span class="msep">·</span></span>
+    <span class="marquee-item">Diageo<span class="msep">·</span></span>
+    <span class="marquee-item">Tanqueray<span class="msep">·</span></span>
+    <span class="marquee-item">Smirnoff<span class="msep">·</span></span>
+    <span class="marquee-item">J&B<span class="msep">·</span></span>
+    <span class="marquee-item">White Horse<span class="msep">·</span></span>
+    <span class="marquee-item">Pizza Hut<span class="msep">·</span></span>
+    <span class="marquee-item">Polenghi<span class="msep">·</span></span>
+    <span class="marquee-item">Pão de Açúcar<span class="msep">·</span></span>
+    <span class="marquee-item">Extra<span class="msep">·</span></span>
+    <span class="marquee-item">Qualitá<span class="msep">·</span></span>
+    <span class="marquee-item">Getnet<span class="msep">·</span></span>
+    <span class="marquee-item">Stellantis<span class="msep">·</span></span>
+    <span class="marquee-item">Diageo<span class="msep">·</span></span>
+    <span class="marquee-item">Tanqueray<span class="msep">·</span></span>
+    <span class="marquee-item">Smirnoff<span class="msep">·</span></span>
+    <span class="marquee-item">J&B<span class="msep">·</span></span>
+    <span class="marquee-item">White Horse<span class="msep">·</span></span>
+    <span class="marquee-item">Pizza Hut<span class="msep">·</span></span>
+    <span class="marquee-item">Polenghi<span class="msep">·</span></span>
+    <span class="marquee-item">Pão de Açúcar<span class="msep">·</span></span>
+    <span class="marquee-item">Extra<span class="msep">·</span></span>
+    <span class="marquee-item">Qualitá<span class="msep">·</span></span>
+    <span class="marquee-item">Getnet<span class="msep">·</span></span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="about-text fade-up">
+    <p class="overline" data-lang="pt">Sobre mim</p>
+    <p class="overline" data-lang="en">About me</p>
+    <h2 class="sec-title" data-lang="pt">Atendimento é <em>arte</em> de cuidar.</h2>
+    <h2 class="sec-title" data-lang="en">Account work is the <em>art</em> of caring.</h2>
+    <!-- ✏️ TEXTO SOBRE MIM (parágrafos da seção About) -->
+    <p data-lang="pt">Sou executiva de contas com mais de três anos de experiência em agências de publicidade, com passagens por contas de grande porte nos setores automotivo, bebidas premium, foodservice, varejo e fintech. Gosto de estar no meio de tudo — entre cliente, criativo e resultado.</p>
+    <p data-lang="en">I'm an account executive with over three years of advertising agency experience, working with major clients across automotive, premium spirits, foodservice, retail, and fintech. I love being in the middle of everything — between client, creative, and outcome.</p>
+    <p data-lang="pt">Fora das agências, sou fotógrafa. Essa dualidade me deu um olhar apurado para estética, narrativa visual e os detalhes que fazem toda a diferença numa campanha.</p>
+    <p data-lang="en">Outside agencies, I'm a photographer. That duality gave me a sharp eye for aesthetics, visual storytelling, and the details that make all the difference in a campaign.</p>
+    <!-- ✏️ CITAÇÃO em destaque (frase com borda vermelha) -->
+    <div class="about-pull">
+      <p data-lang="pt">"Cuido de contas como se fossem meu próprio negócio — com atenção, entrega e relação de verdade."</p>
+      <p data-lang="en">"I treat accounts like they're my own business — with attention, commitment, and genuine relationships."</p>
+    </div>
+  </div>
+  <div class="about-sidebar fade-up">
+    <div class="astat">
+      <div class="astat-n">10+</div>
+      <div>
+        <div class="astat-l" data-lang="pt">Marcas atendidas</div>
+        <div class="astat-l" data-lang="en">Brands served</div>
+        <div class="astat-s" data-lang="pt">do estágio à liderança</div>
+        <div class="astat-s" data-lang="en">from intern to lead</div>
+      </div>
+    </div>
+    <div class="astat">
+      <div class="astat-n">360°</div>
+      <div>
+        <div class="astat-l" data-lang="pt">Campanhas</div>
+        <div class="astat-l" data-lang="en">Campaigns</div>
+        <div class="astat-s">film · digital · print · social</div>
+      </div>
+    </div>
+    <div class="astat">
+      <div class="astat-n">5</div>
+      <div>
+        <div class="astat-l" data-lang="pt">Setores</div>
+        <div class="astat-l" data-lang="en">Industries</div>
+        <div class="astat-s" data-lang="pt">auto · bebidas · food · varejo · fintech</div>
+        <div class="astat-s" data-lang="en">auto · spirits · food · retail · fintech</div>
+      </div>
+    </div>
+    <div class="astat">
+      <div class="astat-n">∞</div>
+      <div>
+        <div class="astat-l" data-lang="pt">Fotos tiradas</div>
+        <div class="astat-l" data-lang="en">Photos taken</div>
+        <div class="astat-s" data-lang="pt">fotógrafa nas horas vagas</div>
+        <div class="astat-s" data-lang="en">photographer in my spare time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section class="experience" id="experience">
+  <p class="overline">✦ <span data-lang="pt">Trajetória</span><span data-lang="en">Experience</span></p>
+  <h2 class="sec-title" data-lang="pt">Contas que <em>já atendi.</em></h2>
+  <h2 class="sec-title" data-lang="en">Accounts I've <em>worked on.</em></h2>
+
+  <!-- ✏️ SEÇÃO TRAJETÓRIA
+       Cada <div class="exp-row"> é uma experiência.
+       Para adicionar uma nova, copie um bloco inteiro de <div class="exp-row"> até o </div> correspondente.
+       Para remover, apague o bloco inteiro.
+  -->
+  <div class="exp-list">
+
+    <div class="exp-row fade-up">
+      <div>
+        <div class="exp-meta-role" data-lang="pt">Estágio</div>
+        <div class="exp-meta-role" data-lang="en">Internship</div>
+        <div class="exp-meta-sector" data-lang="pt">Início de carreira</div>
+        <div class="exp-meta-sector" data-lang="en">Early career</div>
+      </div>
+      <div>
+        <div class="exp-company">Stellantis</div>
+        <p class="exp-desc" data-lang="pt">Primeiro contato com o ritmo de agência — interface com cliente, gestão de materiais e entregas no setor automotivo.</p>
+        <p class="exp-desc" data-lang="en">First exposure to agency pace — client interface, asset management, and deliveries in the automotive sector.</p>
+        <div class="exp-brands">
+          <span class="btag">Fiat</span><span class="btag">Jeep</span><span class="btag">Citroën</span><span class="btag">Peugeot</span>
+        </div>
+      </div>
+      <div class="exp-badge-col">
+        <span class="badge-sector">AUTOMOTIVO</span>
+      </div>
+    </div>
+
+    <div class="exp-row fade-up">
+      <div>
+        <div class="exp-meta-role" data-lang="pt">Assistente de Atendimento</div>
+        <div class="exp-meta-role" data-lang="en">Account Assistant</div>
+        <div class="exp-meta-sector" data-lang="pt">Bebidas premium</div>
+        <div class="exp-meta-sector" data-lang="en">Premium spirits</div>
+      </div>
+      <div>
+        <div class="exp-company">Diageo</div>
+        <p class="exp-desc" data-lang="pt">Gestão de campanhas para marcas de destilados premium, com foco em ativações, digital e materiais de ponto de venda.</p>
+        <p class="exp-desc" data-lang="en">Campaign management for premium spirits brands, focused on activations, digital, and POS materials.</p>
+        <div class="exp-brands">
+          <span class="btag">Tanqueray</span><span class="btag">Smirnoff</span><span class="btag">J&B</span><span class="btag">White Horse</span>
+        </div>
+      </div>
+      <div class="exp-badge-col">
+        <span class="badge-sector">BEBIDAS</span>
+      </div>
+    </div>
+
+    <div class="exp-row fade-up">
+      <div>
+        <div class="exp-meta-role" data-lang="pt">Analista de Projetos</div>
+        <div class="exp-meta-role" data-lang="en">Project Analyst</div>
+        <div class="exp-meta-sector" data-lang="pt">Foodservice & alimentos</div>
+        <div class="exp-meta-sector" data-lang="en">Foodservice & food</div>
+      </div>
+      <div>
+        <div class="exp-company">Pizza Hut & Polenghi</div>
+        <p class="exp-desc" data-lang="pt">Condução paralela de duas contas distintas, com foco em planejamento de campanhas e entrega de materiais.</p>
+        <p class="exp-desc" data-lang="en">Managed two accounts simultaneously, focused on campaign planning and material delivery.</p>
+        <div class="exp-brands">
+          <span class="btag">Pizza Hut</span><span class="btag">Polenghi</span>
+        </div>
+      </div>
+      <div class="exp-badge-col">
+        <span class="badge-sector">FOOD</span>
+      </div>
+    </div>
+
+    <div class="exp-row fade-up">
+      <div>
+        <div class="exp-meta-role" data-lang="pt">Executiva de Contas</div>
+        <div class="exp-meta-role" data-lang="en">Account Executive</div>
+        <div class="exp-meta-sector" data-lang="pt">Varejo de alto volume</div>
+        <div class="exp-meta-sector" data-lang="en">High-volume retail</div>
+      </div>
+      <div>
+        <div class="exp-company">Grupo Pão de Açúcar</div>
+        <p class="exp-desc" data-lang="pt">Liderança de conta em varejo de alta demanda, gerenciando campanhas 360° e múltiplos stakeholders simultaneamente.</p>
+        <p class="exp-desc" data-lang="en">Led a high-demand retail account managing 360° campaigns and multiple stakeholders simultaneously.</p>
+        <div class="exp-brands">
+          <span class="btag">Pão de Açúcar</span><span class="btag">Extra</span><span class="btag">Qualitá</span>
+        </div>
+      </div>
+      <div class="exp-badge-col">
+        <span class="badge-sector">VAREJO</span>
+      </div>
+    </div>
+
+    <div class="exp-row current fade-up">
+      <div>
+        <div class="exp-meta-role" style="color:var(--red)" data-lang="pt">Executiva de Contas</div>
+        <div class="exp-meta-role" style="color:var(--red)" data-lang="en">Account Executive</div>
+        <div class="exp-meta-sector" data-lang="pt">Fintech & pagamentos</div>
+        <div class="exp-meta-sector" data-lang="en">Fintech & payments</div>
+      </div>
+      <div>
+        <div class="exp-company">Getnet</div>
+        <p class="exp-desc" data-lang="pt">Nova jornada no universo de pagamentos digitais — uma conta com grande potencial e muita história ainda por construir.</p>
+        <p class="exp-desc" data-lang="en">New chapter in the digital payments world — a major account with huge potential and a lot of story yet to be written.</p>
+        <div class="exp-brands">
+          <span class="btag">Getnet</span>
+          <span class="btag" data-lang="pt">Grupo Santander</span>
+          <span class="btag" data-lang="en">Santander Group</span>
+        </div>
+      </div>
+      <div class="exp-badge-col">
+        <span class="badge-current" data-lang="pt">atual</span>
+        <span class="badge-current" data-lang="en">current</span>
+        <span class="badge-sector">FINTECH</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CASES ═══ -->
+<section class="cases" id="cases">
+  <div class="cases-intro fade-up">
+    <div>
+      <p class="overline">✦ <span data-lang="pt">Trabalhos</span><span data-lang="en">Work</span></p>
+      <h2 class="sec-title" data-lang="pt">Cases que <em>me orgulho.</em></h2>
+      <h2 class="sec-title" data-lang="en">Cases I'm <em>proud of.</em></h2>
+    </div>
+    <p class="cases-note" data-lang="pt">Passe o mouse para ver detalhes. Adicione as imagens reais de cada campanha.</p>
+    <p class="cases-note" data-lang="en">Hover to reveal details. Add real campaign images for each case.</p>
+  </div>
+
+  <!-- ✏️ SEÇÃO CASES
+       Cada <div class="case-card"> é um case.
+       Para trocar a imagem de fundo de um card, adicione dentro dele:
+       <img src="nome-da-imagem.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5;">
+  -->
+  <div class="cases-grid">
+
+    <div class="case-card fade-up">
+      <div class="case-top"><span class="case-brand-name">Tanqueray</span></div>
+      <div class="case-center"><div class="case-circle"><span class="case-circle-text" data-lang="pt">imagem aqui</span><span class="case-circle-text" data-lang="en">image here</span></div></div>
+      <div class="case-overlay">
+        <div class="case-tag" data-lang="pt">Bebidas · Ativação</div>
+        <div class="case-tag" data-lang="en">Spirits · Activation</div>
+        <div class="case-title" data-lang="pt">Ativação de verão Tanqueray</div>
+        <div class="case-title" data-lang="en">Tanqueray summer activation</div>
+        <p class="case-desc" data-lang="pt">Gestão de campanha sazonal com foco em digital e PDV.</p>
+        <p class="case-desc" data-lang="en">Seasonal campaign management focused on digital and POS.</p>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-top"><span class="case-brand-name">Smirnoff</span></div>
+      <div class="case-center"><div class="case-circle"><span class="case-circle-text" data-lang="pt">imagem aqui</span><span class="case-circle-text" data-lang="en">image here</span></div></div>
+      <div class="case-overlay">
+        <div class="case-tag" data-lang="pt">Bebidas · Digital & Social</div>
+        <div class="case-tag" data-lang="en">Spirits · Digital & Social</div>
+        <div class="case-title" data-lang="pt">Campanha digital Smirnoff</div>
+        <div class="case-title" data-lang="en">Smirnoff digital campaign</div>
+        <p class="case-desc" data-lang="pt">Produção de conteúdo para redes sociais e mídia paga.</p>
+        <p class="case-desc" data-lang="en">Content production for social media and paid media.</p>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-top"><span class="case-brand-name">Pão de Açúcar</span></div>
+      <div class="case-center"><div class="case-circle"><span class="case-circle-text" data-lang="pt">imagem aqui</span><span class="case-circle-text" data-lang="en">image here</span></div></div>
+      <div class="case-overlay">
+        <div class="case-tag" data-lang="pt">Varejo · Campanha 360°</div>
+        <div class="case-tag" data-lang="en">Retail · 360° campaign</div>
+        <div class="case-title" data-lang="pt">Campanha sazonal GPA</div>
+        <div class="case-title" data-lang="en">GPA seasonal campaign</div>
+        <p class="case-desc" data-lang="pt">Campanha integrada em film, OOH, digital e social.</p>
+        <p class="case-desc" data-lang="en">Integrated campaign across film, OOH, digital and social.</p>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-top"><span class="case-brand-name">Pizza Hut</span></div>
+      <div class="case-center"><div class="case-circle"><span class="case-circle-text" data-lang="pt">imagem aqui</span><span class="case-circle-text" data-lang="en">image here</span></div></div>
+      <div class="case-overlay">
+        <div class="case-tag" data-lang="pt">Foodservice · Lançamento</div>
+        <div class="case-tag" data-lang="en">Foodservice · Launch</div>
+        <div class="case-title" data-lang="pt">Lançamento de produto</div>
+        <div class="case-title" data-lang="en">Product launch</div>
+        <p class="case-desc" data-lang="pt">Gestão de projeto de lançamento com produção e ativação.</p>
+        <p class="case-desc" data-lang="en">Launch project management with production and activation.</p>
+      </div>
+    </div>
+
+    <div class="case-card fade-up">
+      <div class="case-top"><span class="case-brand-name">Polenghi</span></div>
+      <div class="case-center"><div class="case-circle"><span class="case-circle-text" data-lang="pt">imagem aqui</span><span class="case-circle-text" data-lang="en">image here</span></div></div>
+      <div class="case-overlay">
+        <div class="case-tag" data-lang="pt">Alimentos · Print & Digital</div>
+        <div class="case-tag" data-lang="en">Food · Print & Digital</div>
+        <div class="case-title" data-lang="pt">Campanha de marca Polenghi</div>
+        <div class="case-title" data-lang="en">Polenghi brand campaign</div>
+        <p class="case-desc" data-lang="pt">Materiais impressos e digitais para campanha de marca.</p>
+        <p class="case-desc" data-lang="en">Print and digital materials for brand campaign.</p>
+      </div>
+    </div>
+
+    <div class="case-card fade-up" style="background:var(--ink);display:flex;align-items:center;justify-content:center;padding:40px;">
+      <div style="text-align:center">
+        <p style="font-family:var(--f-display);font-size:30px;font-style:italic;color:rgba(240,237,230,0.25);line-height:1.4;margin-bottom:16px" data-lang="pt">"mais por vir."</p>
+        <p style="font-family:var(--f-display);font-size:30px;font-style:italic;color:rgba(240,237,230,0.25);line-height:1.4;margin-bottom:16px" data-lang="en">"more to come."</p>
+        <p style="font-family:var(--f-mono);font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(240,237,230,0.12)" data-lang="pt">em construção</p>
+        <p style="font-family:var(--f-mono);font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(240,237,230,0.12)" data-lang="en">in progress</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section class="skills" id="skills">
+  <p class="overline">✦ <span data-lang="pt">Habilidades</span><span data-lang="en">Skills</span></p>
+  <h2 class="sec-title" data-lang="pt">O que eu <em>faço bem.</em></h2>
+  <h2 class="sec-title" data-lang="en">What I <em>do well.</em></h2>
+  <div class="skills-layout">
+    <div class="fade-up">
+      <div class="skill-block">
+        <div class="skill-group-label" data-lang="pt">Core — Atendimento</div>
+        <div class="skill-group-label" data-lang="en">Core — Account Management</div>
+        <div class="skill-row">
+          <span class="skill-label" data-lang="pt">Gestão de contas</span><span class="skill-label" data-lang="en">Account management</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label" data-lang="pt">Rel. com cliente</span><span class="skill-label" data-lang="en">Client relations</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label" data-lang="pt">Briefing</span><span class="skill-label" data-lang="en">Briefing</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label" data-lang="pt">Gestão de projetos</span><span class="skill-label" data-lang="en">Project management</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-group-label" data-lang="pt">Campanhas & Produção</div>
+        <div class="skill-group-label" data-lang="en">Campaigns & Production</div>
+        <div class="skill-row">
+          <span class="skill-label" data-lang="pt">Campanhas 360°</span><span class="skill-label" data-lang="en">360° campaigns</span>
+          <div class="skill-bar"><div class="skill-fill bx" style="width:86%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Digital & Social</span>
+          <div class="skill-bar"><div class="skill-fill bx" style="width:82%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label" data-lang="pt">Film & produção</span><span class="skill-label" data-lang="en">Film & production</span>
+          <div class="skill-bar"><div class="skill-fill bx" style="width:78%"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label" data-lang="pt">Inglês</span><span class="skill-label" data-lang="en">English</span>
+          <div class="skill-bar"><div class="skill-fill bx" style="width:72%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="stags" style="margin-bottom:28px">
+        <span class="stag ink" data-lang="pt">Múltiplos stakeholders</span><span class="stag ink" data-lang="en">Multiple stakeholders</span>
+        <span class="stag bx" data-lang="pt">Ativações de marca</span><span class="stag bx" data-lang="en">Brand activations</span>
+        <span class="stag ol" data-lang="pt">Olhar fotográfico</span><span class="stag ol" data-lang="en">Photographer's eye</span>
+        <span class="stag cr" data-lang="pt">Budget management</span><span class="stag cr" data-lang="en">Budget management</span>
+        <span class="stag ink" data-lang="pt">Narrativa de marca</span><span class="stag ink" data-lang="en">Brand storytelling</span>
+        <span class="stag bx">Print & OOH</span>
+        <span class="stag ol" data-lang="pt">Marcas premium</span><span class="stag ol" data-lang="en">Premium brands</span>
+        <span class="stag cr" data-lang="pt">Alto volume</span><span class="stag cr" data-lang="en">High volume</span>
+      </div>
+      <div class="sector-grid">
+        <div class="sector-tile">
+          <div class="st-icon">🚗</div>
+          <div class="st-name" data-lang="pt">Automotivo</div><div class="st-name" data-lang="en">Automotive</div>
+          <div class="st-brands">Stellantis</div>
+        </div>
+        <div class="sector-tile">
+          <div class="st-icon">🥃</div>
+          <div class="st-name" data-lang="pt">Bebidas</div><div class="st-name" data-lang="en">Spirits</div>
+          <div class="st-brands">Diageo</div>
+        </div>
+        <div class="sector-tile">
+          <div class="st-icon">🍕</div>
+          <div class="st-name">Foodservice</div>
+          <div class="st-brands">Pizza Hut · Polenghi</div>
+        </div>
+        <div class="sector-tile">
+          <div class="st-icon">🛒</div>
+          <div class="st-name" data-lang="pt">Varejo</div><div class="st-name" data-lang="en">Retail</div>
+          <div class="st-brands">GPA</div>
+        </div>
+        <div class="sector-tile">
+          <div class="st-icon">💳</div>
+          <div class="st-name">Fintech</div>
+          <div class="st-brands">Getnet · Santander</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact" id="contact">
+  <div>
+    <p class="overline">✦ <span data-lang="pt">Contato</span><span data-lang="en">Contact</span></p>
+    <h2 class="sec-title" data-lang="pt">Pronta pra <em>próxima</em> conta.</h2>
+    <h2 class="sec-title" data-lang="en">Ready for the <em>next</em> account.</h2>
+    <p class="contact-sub" data-lang="pt">Se você busca uma executiva de contas que trata cada cliente como se fosse seu próprio negócio — a gente precisa conversar.</p>
+    <p class="contact-sub" data-lang="en">If you're looking for an account exec who treats every client like her own business — we need to talk.</p>
+    <!-- ✏️ BOTÕES DE CONTATO — troque o email e o link do LinkedIn -->
+    <div class="contact-btns">
+      <a href="mailto:seu@email.com" class="cbtn primary">
+        <span class="cbtn-icon">✉</span>
+        <span data-lang="pt">Mandar e-mail</span><span data-lang="en">Send email</span>
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="cbtn secondary">
+        <span class="cbtn-icon">in</span>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="contact-right">
+    <!-- 🖼️ FOTO DA SEÇÃO CONTATO
+         Substitua o conteúdo abaixo por:
+         <img src="nome-da-sua-foto.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;">
+    -->
+    <div class="contact-photo">
+      <span data-lang="pt">sua foto aqui</span><span data-lang="en">your photo here</span>
+    </div>
+    <!-- ✏️ FRASE da seção de contato -->
+    <div class="contact-quote">
+      <p data-lang="pt">"Atendimento e fotografia têm o mesmo segredo: atenção ao que os outros não veem."</p>
+      <p data-lang="en">"Account work and photography share the same secret: attention to what others miss."</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!-- ✏️ RODAPÉ — troque o nome e o ano -->
+<footer>
+  <span>© 2025 Yasmine</span>
+  <span data-lang="pt">Executiva de Contas & Fotógrafa · São Paulo</span>
+  <span data-lang="en">Account Executive & Photographer · São Paulo</span>
+</footer>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.style.display = el.dataset.lang === lang ? '' : 'none';
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+  });
+}
+document.querySelectorAll('[data-lang="en"]').forEach(el => el.style.display = 'none');
+document.querySelectorAll('[data-lang="pt"]').forEach(el => el.style.display = '');
+
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
